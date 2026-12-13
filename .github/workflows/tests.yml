@@ -40,6 +40,7 @@ jobs:
           done
 
       - name: three engines agree and exit zero
+        shell: bash
         run: python -m interchange compare examples/grid12.json A1 C3 --at 08:00 > /dev/null
 
       - name: an unreachable stop exits one

@@ -48,7 +48,7 @@ network.
 git clone https://github.com/18971181532/interchange
 cd interchange
 python -m interchange version        # interchange 1.0.0
-python run_tests.py                  # 174 tests
+python run_tests.py                  # 175 tests
 python -m interchange demo           # 7 claims
 ```
 
@@ -254,12 +254,12 @@ interchange/
   cli.py          seven verbs, four exit codes
 examples/         island.json, grid12.json, grid20.json
 docs/             architecture.svg, profile.svg
-tests/            174 tests over eight modules plus a second random generator
+tests/            175 tests over eight modules plus a second random generator
 ```
 
 ## Tests
 
-`python run_tests.py` runs 174 tests in about two seconds. The ones worth
+`python run_tests.py` runs 175 tests in about two seconds. The ones worth
 knowing about:
 
 - **Agreement is exhaustive, not sampled.** `tests/support.py` builds random
@@ -276,8 +276,9 @@ knowing about:
   a profile is monotone and its bands partition its samples; Dijkstra's labels
   stay inside `stops × (rides + 1)`; RAPTOR never scans more than a whole
   timetable per round.
-- **The CLI is tested as a CLI.** 29 tests for exit codes, `--json` payloads,
-  the `route --json → check --journey` round trip, and the SVG parsing as XML.
+- **The CLI is tested as a CLI.** 30 tests for exit codes, `--json` payloads,
+  the `route --json → check --journey` round trip, SVG parsed as XML, and a
+  report that survives a console whose code page has no arrow in it.
 
 CI runs the suite on Ubuntu, macOS and Windows across Python 3.10–3.13, then
 re-checks each exit code as a shell assertion, parses the generated SVG, and

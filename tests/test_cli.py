@@ -37,6 +37,27 @@ class Fixture(unittest.TestCase):
         self.island.write_text(json.dumps(ISLAND), encoding="utf-8")
 
 
+class EncodingTests(unittest.TestCase):
+    def test_a_narrow_stream_does_not_crash_the_report(self):
+        """Windows consoles default to a code page without an arrow in it."""
+        buffer = io.TextIOWrapper(io.BytesIO(), encoding="cp1252", errors="strict")
+        with contextlib.redirect_stdout(buffer), contextlib.redirect_stderr(io.StringIO()):
+            code = main(
+                [
+                    "--no-color",
+                    "route",
+                    str(Path(__file__).resolve().parent.parent / "examples" / "island.json"),
+                    "A",
+                    "D",
+                    "--at",
+                    "07:00",
+                ]
+            )
+        buffer.flush()
+        self.assertEqual(code, EXIT_OK)
+        self.assertIn(b"A", buffer.buffer.getvalue())
+
+
 class VersionTests(unittest.TestCase):
     def test_version_verb(self):
         code, out, _ = run("version")

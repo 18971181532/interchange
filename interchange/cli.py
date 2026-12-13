@@ -214,7 +214,24 @@ def _emit(lines: Sequence[str], payload: dict, args) -> None:
         print("\n".join(lines))
 
 
+def _force_utf8() -> None:
+    """Pipes and consoles on Windows default to a code page that cannot hold "→".
+
+    Reconfiguring the two standard streams costs nothing where it is already
+    UTF-8 and stops every non-ASCII tabular character from raising mid-report.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="replace")
+        except (ValueError, OSError):
+            pass
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    _force_utf8()
     parser = build_parser()
     try:
         args = parser.parse_args(argv)

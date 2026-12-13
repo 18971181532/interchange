@@ -1,0 +1,33 @@
+{
+  "name": "one-way-footpath",
+  "min_transfer": 120,
+  "stops": [
+    { "id": "A", "name": "Annex" },
+    { "id": "B", "name": "Bridge" },
+    { "id": "C", "name": "Crossing" },
+    { "id": "D", "name": "Dock" }
+  ],
+  "footpaths": [
+    { "source": "B", "target": "C", "seconds": 180 }
+  ],
+  "routes": [
+    {
+      "id": "R1",
+      "stops": ["A", "B"],
+      "trips": [
+        ["07:00", "07:08"],
+        ["07:20", "07:28"],
+        ["07:40", "07:48"]
+      ]
+    },
+    {
+      "id": "R2",
+      "stops": ["C", "D"],
+      "trips": [
+        ["07:15", "07:24"],
+        ["07:35", "07:44"],
+        ["07:55", "08:04"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: version
+        run: python -m interchange version
+
+      - name: tests
+        run: python run_tests.py
+
+      - name: demonstrations
+        run: python -m interchange demo
+
+      - name: every example loads
+        shell: bash
+        run: |
+          for file in examples/*.json; do
+            python -m interchange check "$file" > /dev/null
+          done
+
+      - name: three engines agree and exit zero
+        run: python -m interchange compare examples/grid12.json A1 C3 --at 08:00 > /dev/null
+
+      - name: an unreachable stop exits one
+        shell: bash
+        run: |
+          set +e
+          python -m interchange route examples/island.json D A > /dev/null
+          code=$?
+          set -e
+          if [ "$code" != "1" ]; then
+            echo "expected exit 1, got $code"
+            exit 1
+          fi
+
+      - name: a tampered journey exits two
+        shell: bash
+        run: |
+          python -m interchange route examples/grid12.json A1 C3 --json > journey.json
+          python - <<'PY'
+          import json
+          payload = json.load(open("journey.json"))
+          payload["journey"]["legs"][0]["arrival"] = "23:59"
+          json.dump(payload["journey"], open("tampered.json", "w"))
+          PY
+          set +e
+          python -m interchange check examples/grid12.json --journey tampered.json > /dev/null
+          code=$?
+          set -e
+          if [ "$code" != "2" ]; then
+            echo "expected exit 2, got $code"
+            exit 1
+          fi
+
+      - name: a missing timetable exits three
+        shell: bash
+        run: |
+          set +e
+          python -m interchange route nowhere.json A B > /dev/null 2>&1
+          code=$?
+          set -e
+          if [ "$code" != "3" ]; then
+            echo "expected exit 3, got $code"
+            exit 1
+          fi
+
+      - name: the svg is xml and the json is json
+        shell: bash
+        run: |
+          python -m interchange profile examples/grid12.json A1 C3 --svg chart.svg > /dev/null
+          python - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          ET.parse("chart.svg")
+          data = {"made": True}
+          json.loads(json.dumps(data))
+          print("svg and json parse")
+          PY
+
+      - name: the package installs
+        shell: bash
+        run: |
+          python -m pip install --quiet .
+          interchange version
+          interchange demo --only walk-chains > /dev/null

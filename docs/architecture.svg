@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" width="760" height="264" role="img" aria-labelledby="title desc">
+  <title id="title">One timetable, three engines, one answer</title>
+  <desc id="desc">The timetable is validated and indexed once. Three independent engines read the same index and fill the same label structure. A comparison step requires all three to report the same arrival at every stop.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 8 4 L 0 8 z" fill="#8a857c"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #d8d3c8; stroke-width: 1.2; }
+      .accent { fill: #eef4f0; stroke: #9dbcab; stroke-width: 1.2; }
+      .title { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; fill: #3d3a34; font-weight: 600; }
+      .note { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 10.5px; fill: #6d685f; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #2f6f4f; }
+      .link { stroke: #8a857c; stroke-width: 1.2; fill: none; }
+      .head { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; fill: #3d3a34; font-weight: 600; }
+    </style>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#fbfaf7"/>
+  <text class="head" x="24" y="30">one timetable, three engines, one answer</text>
+  <text class="note" x="24" y="48">every number below is produced by reading the same index, so a disagreement is a bug and not a modelling choice</text>
+
+  <!-- the file -->
+  <rect class="box" x="24" y="76" width="118" height="86" rx="6"/>
+  <text class="mono" x="38" y="102">timetable.json</text>
+  <text class="note" x="38" y="120">stops, routes,</text>
+  <text class="note" x="38" y="134">trips, footpaths,</text>
+  <text class="note" x="38" y="150">one transfer rule</text>
+
+  <!-- the timetable -->
+  <rect class="box" x="170" y="64" width="158" height="110" rx="6"/>
+  <text class="title" x="184" y="88">Timetable</text>
+  <text class="note" x="184" y="108">validates on load</text>
+  <text class="note" x="184" y="124">enumerates every ride</text>
+  <text class="note" x="184" y="140">indexes boardings, walks</text>
+  <text class="note" x="184" y="156">refuses overtaking trips</text>
+
+  <!-- engines -->
+  <rect class="accent" x="356" y="58" width="180" height="38" rx="6"/>
+  <text class="title" x="370" y="76">dijkstra</text>
+  <text class="note" x="370" y="90">relaxes every connection</text>
+
+  <rect class="accent" x="356" y="100" width="180" height="38" rx="6"/>
+  <text class="title" x="370" y="118">csa</text>
+  <text class="note" x="370" y="132">scans the list, once per ride</text>
+
+  <rect class="accent" x="356" y="142" width="180" height="38" rx="6"/>
+  <text class="title" x="370" y="160">raptor</text>
+  <text class="note" x="370" y="174">one round per ride, per route</text>
+
+  <!-- the result -->
+  <rect class="box" x="564" y="64" width="172" height="110" rx="6"/>
+  <text class="title" x="578" y="88">Search</text>
+  <text class="note" x="578" y="108">a label per (stop, rides)</text>
+  <text class="note" x="578" y="124">journey(destination)</text>
+  <text class="note" x="578" y="140">validate(timetable)</text>
+  <text class="note" x="578" y="156">same shape, three sources</text>
+
+  <!-- links -->
+  <path class="link" d="M 142 119 H 162" marker-end="url(#arrow)"/>
+  <path class="link" d="M 328 119 H 342 V 77 H 348" marker-end="url(#arrow)"/>
+  <path class="link" d="M 342 119 H 348" marker-end="url(#arrow)"/>
+  <path class="link" d="M 342 119 V 161 H 348" marker-end="url(#arrow)"/>
+  <path class="link" d="M 536 77 H 550 V 119 H 556" marker-end="url(#arrow)"/>
+  <path class="link" d="M 536 119 H 556" marker-end="url(#arrow)"/>
+  <path class="link" d="M 536 161 H 550 V 119" />
+
+  <text class="note" x="24" y="204">compare runs all three and requires the same arrival at every stop; a single mismatch exits 2.</text>
+  <text class="note" x="24" y="222">check re-derives a printed itinerary from the timetable alone — every ride, every walk, every transfer.</text>
+  <text class="note" x="24" y="240">demo compares 1,458 arrival times in one run; the tests repeat it on 12 random timetables, 25 pairs each.</text>
+</svg>

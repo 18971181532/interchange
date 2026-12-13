@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.py text
+*.mx text
+*.md text
+*.toml text
+*.yml text
+*.svg text

@@ -165,9 +165,9 @@ A · leave 07:00 · arrive 07:24 (24 min elapsed)
 
 `route --json` writes this journey — and the work each engine did to find it —
 as JSON. `check --journey` reads it back, bare or as part of that payload, and
-re-derives every leg from the timetable alone — wrong time, wrong
-route, a ride that boards one second after alighting, a footpath that does not
-exist: each one is named. Tamper with the file and it exits `2`.
+re-derives every leg from the timetable alone: wrong time, wrong route, a ride
+that boards one second after alighting, a footpath that does not exist — each
+one is named. Tamper with the file and it exits `2`.
 
 ```console
 $ interchange route examples/island.json D A
@@ -311,8 +311,9 @@ itinerary validator, or brute force on random timetables — not by reading code
 3. **RAPTOR's "one boarding per route".** Taking the stop reached earliest and
    boarding there is wrong twice: the earliest stop may have no catchable trip
    left (seed 5), and a stop reached slightly later but further along the line
-   can be strictly better (seed 10). Each case was a single disagreement among
-   1,458, and each needed a different fix.
+   can be strictly better (seed 10). Both showed up as a handful of
+   disagreements among thousands of comparisons, and each needed a different
+   fix.
 4. **An uncapped Dijkstra.** "The same arrival after one more ride" is always a
    new state, so the queue never emptied: 65 rounds for a 12-stop city. Every
    journey needs at most `stops` rides.
